@@ -6,7 +6,7 @@
  * e os tempos de cada fala em src/content/videos/<id>.json. Mudou uma fala? Rode o script de novo.
  * Regra: diz o mesmo que o cartão, em linguagem simples, sem fato novo.
  */
-export type VideoId = 'faixas' | 'acostamento' | 'ultrapassar' | 'nao-ultrapassar' | 'seta' | 'conversao' | 'farois' | 'pisca-buzina' | 'parada' | 'portas' | 'velocidade-estrada' | 'cinto' | 'sinais' | 'hierarquia' | 'placa-escondida' | 'preferencia' | 'pedestre' | 'emergencia' | 'formas' | 'r1-r2' | 'proibicoes' | 'velocidade' | 'proibe-movimento' | 'obriga-movimento' | 'advertencia' | 'avisos' | 'indicacao' | 'distancias' | 'marcas-cores' | 'marcas-linhas' | 'marcas-transversais' | 'semaforo' | 'semaforo-pisca' | 'naturezas' | 'penalidades' | 'suspensao' | 'cassacao' | 'velocidade-sinal' | 'celular-cinto' | 'alcool' | 'recusa-racha' | 'crimes-vitima' | 'crimes-perigo' | 'auto-notificacao' | 'defesa-recurso' | 'defensiva' | 'fatores' | 'manutencao' | 'freios-luzes' | 'posicao' | 'retrovisores' | 'reacao' | 'distracao' | 'dois-segundos' | 'velocidade-via' | 'chuva' | 'neblina' | 'sequencia' | 'calma' | 'telefones';
+export type VideoId = 'faixas' | 'acostamento' | 'ultrapassar' | 'nao-ultrapassar' | 'seta' | 'conversao' | 'farois' | 'pisca-buzina' | 'parada' | 'portas' | 'velocidade-estrada' | 'cinto' | 'sinais' | 'hierarquia' | 'placa-escondida' | 'preferencia' | 'pedestre' | 'emergencia' | 'formas' | 'r1-r2' | 'proibicoes' | 'velocidade' | 'proibe-movimento' | 'obriga-movimento' | 'advertencia' | 'avisos' | 'indicacao' | 'distancias' | 'marcas-cores' | 'marcas-linhas' | 'marcas-transversais' | 'semaforo' | 'semaforo-pisca' | 'naturezas' | 'penalidades' | 'suspensao' | 'cassacao' | 'velocidade-sinal' | 'celular-cinto' | 'alcool' | 'recusa-racha' | 'crimes-vitima' | 'crimes-perigo' | 'auto-notificacao' | 'defesa-recurso' | 'defensiva' | 'fatores' | 'manutencao' | 'freios-luzes' | 'posicao' | 'retrovisores' | 'reacao' | 'distracao' | 'dois-segundos' | 'velocidade-via' | 'chuva' | 'neblina' | 'sequencia' | 'calma' | 'telefones' | 'ligacao' | 'sinalizar' | 'passos' | 'riscos' | 'fogo-cabos' | 'contato' | 'cuidados' | 'nao-fazer' | 'lei';
 
 export const VIDEOS: Record<VideoId, { falas: string[] }> = {
   // cartão c3-lado-direito (CTB art. 28 e art. 29, I, II e IV)
@@ -875,6 +875,157 @@ export const VIDEOS: Record<VideoId, { falas: string[] }> = {
       'Anote o número de emergência da rodovia assim que entrar nela. Não confie na memória.',
       'Um exemplo: ao entrar na rodovia, Bruno vê a placa com o telefone de emergência da concessionária e salva o número no celular.',
       'Para guardar: cento e noventa e três, Bombeiros. Cento e noventa e dois, SAMU. Cento e noventa, Polícia.',
+    ],
+  },
+  // cartão c6-ligacao (cartilha ABRAMET/DENATRAN 2005, p. 13 e 15)
+  ligacao: {
+    falas: [
+      'Quem atende o chamado vai fazer perguntas. As respostas ajudam a mandar a equipe e o equipamento certos.',
+      'Diga o tipo do sinistro: carro, moto, colisão ou atropelamento.',
+      'Diga a gravidade aparente e quantas vítimas, mais ou menos, existem.',
+      'Diga o local: o nome da rua e um número próximo.',
+      'Avise se há pessoas presas nas ferragens e se há vazamento de combustível ou de produto químico.',
+      'Avise também se há ônibus ou caminhão envolvido.',
+      'Sem celular? Use o de outra pessoa ou um telefone do acostamento.',
+      'Ou peça a alguém que vá até um telefone ou posto e chame o socorro.',
+      'Um exemplo: "Uma moto bateu num carro na Rua das Flores, perto do número duzentos. Há duas vítimas, uma presa no carro, e não há vazamento."',
+      'Para guardar: o quê, onde, quantos e quais perigos.',
+    ],
+  },
+  // cartão c6-sinalizar (cartilha ABRAMET/DENATRAN 2005, p. 16 a 19; CTB art. 46)
+  sinalizar: {
+    falas: [
+      'Um sinistro na pista atrapalha quem vem atrás. Sem sinalização, podem acontecer novas colisões e atropelamentos.',
+      'Comece a sinalizar num ponto em que os motoristas ainda não veem o sinistro.',
+      'Se o sinistro atrapalha os dois sentidos, sinalize os dois.',
+      'Marque todo o trecho, do início da sinalização até o sinistro, mostrando o desvio.',
+      'Mantenha o trânsito andando: uma parada de repente causa novas batidas e atrasa a chegada do socorro.',
+      'E não deixe curiosos pararem na pista.',
+      'Use o triângulo e o que houver por perto: galhos, cavaletes, latas, panos.',
+      'À noite ou com neblina, use luz: lanterna, pisca-alerta e faróis.',
+      'Quem sinaliza usa roupa colorida e fica na lateral da pista, de frente para os veículos, agitando um pano.',
+      'Nunca fique logo depois de uma curva.',
+      'Pelo Código de Trânsito, se o veículo precisar ficar parado na via numa emergência, a sinalização de advertência deve ser imediata.',
+      'Um exemplo: numa estrada, o sinistro fica logo depois de uma curva. Cris coloca o triângulo antes da curva, onde os motoristas ainda não veem os carros batidos.',
+      'Para guardar: avise antes que eles vejam o sinistro.',
+    ],
+  },
+  // cartão c6-passos (cartilha ABRAMET/DENATRAN 2005, p. 20 e 21)
+  passos: {
+    falas: [
+      'Quanto maior a velocidade da via, mais longe do sinistro a sinalização deve começar.',
+      'Para medir, use passos longos. Um passo longo vale mais ou menos um metro.',
+      'Conte um passo longo para cada quilômetro por hora da velocidade máxima da via.',
+      'Via local de quarenta quilômetros por hora: quarenta passos. Avenida de sessenta: sessenta passos.',
+      'Via de fluxo rápido de oitenta: oitenta passos. Rodovia de cem: cem passos.',
+      'À noite, com chuva, neblina ou fumaça, dobre a distância.',
+      'À noite, use também material que brilha ou acende.',
+      'Achou uma curva no caminho? Pare de contar, vá até o fim da curva e recomece do zero.',
+      'Faça o mesmo quando o sinistro estiver no alto de uma lombada.',
+      'Um exemplo: numa avenida de sessenta quilômetros por hora, à noite e com chuva, Davi conta cento e vinte passos longos antes de colocar o triângulo.',
+      'Para guardar: velocidade da via igual a passos. Noite ou chuva: o dobro.',
+    ],
+  },  // cartão c6-riscos (cartilha ABRAMET/DENATRAN 2005, p. 22 a 24 e 26; CTB art. 226)
+  riscos: {
+    falas: [
+      'O objetivo é evitar que o sinistro fique maior.',
+      'Antes de se aproximar, pergunte: eu estou seguro? Minha família está segura? As vítimas estão seguras? Mais alguém pode se ferir?',
+      'Os riscos mais comuns: novas colisões, atropelamentos, incêndio e explosão.',
+      'E também cabos elétricos, óleo e pedaços na pista, vazamento de produto perigoso e doenças.',
+      'Para evitar atropelamentos: isole o local, afaste os curiosos e não deixe pedestres andando pela pista.',
+      'Óleo na pista: jogue terra ou areia em cima.',
+      'Tire da pista os pedaços dos veículos, se for seguro.',
+      'Evite tocar no sangue e nas secreções das vítimas. Tenha no veículo um par de luvas de borracha.',
+      'Terminado o atendimento, se não houver equipe no local, tire da pista a sinalização e os objetos que ficaram.',
+      'Pelo Código de Trânsito, deixar esses objetos na via é infração média.',
+      'Um exemplo: depois que a ambulância leva a vítima, Rui recolhe os galhos e o triângulo que usou para sinalizar. Na pista não fica nada.',
+      'Para guardar: primeiro a sua segurança, depois a dos outros.',
+    ],
+  },
+  // cartão c6-fogo-cabos (cartilha ABRAMET/DENATRAN 2005, p. 24 a 26)
+  'fogo-cabos': {
+    falas: [
+      'Vazamento de combustível aumenta muito o risco de incêndio.',
+      'Cabo de energia caído pode matar. Nesses casos, cada detalhe conta.',
+      'Risco de incêndio: afaste os curiosos e não deixe ninguém fumar.',
+      'Desligue o motor do veículo batido, se for fácil e seguro.',
+      'Deixe um extintor pronto, a uma distância segura.',
+      'Para usar o extintor: mantenha-o em pé e mire na base das chamas, e não no meio do fogo.',
+      'E faça movimentos de leque.',
+      'Caminhão de combustível ou de gás vazando ou pegando fogo, ou vazamento de produto perigoso: feche a pista toda e tire as pessoas do local.',
+      'Nunca toque em cabo elétrico caído, nem se achar que está sem energia. Isole o local.',
+      'Com o cabo sobre o carro, quem está dentro fica seguro se os pneus estiverem inteiros.',
+      'É melhor não descer, porque o choque vem ao tocar o chão.',
+      'Um exemplo: um carro bateu num poste e o fio caiu no capô. Ana pede, de longe, que a família fique dentro do carro e afasta os curiosos do fio.',
+      'Para guardar: cabo caído, não toque e não deixe descer.',
+    ],
+  },
+  // cartão c6-contato (cartilha ABRAMET/DENATRAN 2005, p. 27 a 29)
+  contato: {
+    falas: [
+      'Com o básico da segurança feito e o socorro chamado, é hora de falar com a vítima.',
+      'Você não é um profissional: faça só o mínimo necessário até o socorro chegar.',
+      'Se a janela estiver aberta, fale com a vítima sem abrir a porta.',
+      'Se for abrir, faça isso com muito cuidado, para não mexer nela.',
+      'Use quatro atitudes: informe o que você está fazendo, ouça, aceite as queixas e seja solidário.',
+      'Fique onde a vítima possa ver você.',
+      'Responda com calma. Não minta e não comece conversa sobre de quem foi a culpa.',
+      'Se a vítima ficar agressiva e você correr risco, afaste-se.',
+      'Faça perguntas simples: "Você está bem? Qual é o seu nome? Sabe onde está?" Elas mostram se a pessoa está consciente.',
+      'Se ela não responder, ligue de novo para o socorro, conte a novidade e siga as orientações.',
+      'E procure no local alguém com treinamento.',
+      'Um exemplo: a motorista pergunta se vai perder o carro. Léo responde com calma: "A ambulância já está vindo. Eu vou ficar aqui com você."',
+      'Para guardar: informe, ouça, aceite e seja solidário.',
+    ],
+  },
+  // cartão c6-cuidados (cartilha ABRAMET/DENATRAN 2005, p. 28 a 30 e 32)
+  cuidados: {
+    falas: [
+      'Alguns cuidados são simples e qualquer pessoa pode fazer, sempre sem mexer o corpo da vítima.',
+      'Solte o cinto de segurança só se ele estiver atrapalhando a respiração, e sem mexer o corpo da vítima.',
+      'Para a cabeça não se mexer, segure-a com as duas mãos, apertando de leve a região das orelhas.',
+      'Sangramento que continua: aperte em cima do ferimento com gaze ou pano limpo.',
+      'Use luvas. Só faça isso se você se sentir seguro.',
+      'Quem saiu sozinho do veículo pode estar confuso.',
+      'Junte essas pessoas num lugar sem perigo e peça que esperem sentadas.',
+      'Proteja a vítima do sol, da chuva e do frio com roupas ou panos.',
+      'Ela não deve perder o calor do corpo, mas não precisa ser aquecida.',
+      'Um exemplo: uma vítima sangra no braço. Edu põe as luvas e aperta um pano limpo sobre o corte, sem mexer a pessoa, até o socorro chegar.',
+      'Para guardar: cuide sem mexer. Cinto, cabeça, sangue e abrigo.',
+    ],
+  },
+  // cartão c6-nao-fazer (cartilha ABRAMET/DENATRAN 2005, p. 31 a 33)
+  'nao-fazer': {
+    falas: [
+      'Querer ajudar não basta: algumas atitudes comuns pioram muito o estado da vítima.',
+      'Não mexa na vítima.',
+      'Mexer a cabeça ou o tronco pode piorar uma lesão na coluna e causar paralisia.',
+      'Só tire a vítima do lugar antes do socorro se houver perigo imediato, como fogo ou risco de o veículo cair.',
+      'Não tire o capacete do motociclista. Isso mexe a cabeça e pode piorar lesões no pescoço e no crânio.',
+      'Não faça torniquete, que é amarrar forte um braço ou perna para parar o sangue.',
+      'Hoje ele é feito só por profissionais, e mesmo assim como exceção.',
+      'Não dê nada para a vítima beber ou comer, nem água.',
+      'Exceção: o remédio que a pessoa com problema no coração já usa embaixo da língua.',
+      'Um exemplo: um motociclista cai e pede para tirar o capacete. Gil explica com calma que é melhor esperar o socorro e fica ao lado dele.',
+      'Para guardar: não mexa, não tire o capacete, não amarre, não dê de beber.',
+    ],
+  },
+  // cartão c6-lei (CTB arts. 176, 177, 178, 304 e 312)
+  lei: {
+    falas: [
+      'O condutor envolvido em sinistro com vítima tem deveres.',
+      'Prestar ou providenciar socorro, podendo fazê-lo.',
+      'Evitar perigo para o trânsito no local.',
+      'Preservar o local para a polícia e a perícia.',
+      'Remover o veículo quando o policial ou o agente mandar.',
+      'Identificar-se ao policial e dar as informações para o boletim de ocorrência.',
+      'Deixar de cumprir esses deveres é infração gravíssima, com multa vezes cinco, suspensão do direito de dirigir e recolhimento da habilitação.',
+      'Deixar de socorrer a vítima quando a autoridade pede: infração grave.',
+      'Sinistro sem vítima: tire o veículo do local quando for preciso para a segurança e a fluidez do trânsito. Se não tirar, é infração média.',
+      'Não socorrer é crime, mesmo que outras pessoas tenham socorrido ou que os ferimentos sejam leves.',
+      'Mexer no local para enganar a polícia ou o perito também é crime.',
+      'Um exemplo: dois carros se encostam sem ninguém ferido e travam o cruzamento. Os motoristas tiram os carros do meio da via para não parar o trânsito.',
+      'Para guardar: socorrer, sinalizar, preservar e se identificar.',
     ],
   },
 };

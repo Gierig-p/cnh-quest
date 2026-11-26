@@ -135,6 +135,13 @@ export const CONCEPTS6: Record<string, ConceptCard> = {
       '"Uma moto bateu num carro na Rua das Flores, perto do número 200. Há duas vítimas, uma presa no carro, e não há ' +
       'vazamento."',
     remember: 'O quê, onde, quantos e quais perigos.',
+    video: {
+      id: 'ligacao',
+      resumo: [
+        'Diga o quê, onde, quantos e quais perigos: tipo do sinistro, local, vítimas, ferragens, vazamento, ônibus ou caminhão.',
+        'Sem celular: o de outra pessoa, o telefone do acostamento ou alguém que vá chamar o socorro.',
+      ],
+    },
     sources: ps('p. 13', 'p. 15'),
   },
 
@@ -160,6 +167,13 @@ export const CONCEPTS6: Record<string, ConceptCard> = {
       'Numa estrada, o sinistro fica logo depois de uma curva. Cris coloca o triângulo antes da curva, onde os ' +
       'motoristas ainda não veem os carros batidos.',
     remember: 'Avise antes que eles vejam o sinistro.',
+    video: {
+      id: 'sinalizar',
+      resumo: [
+        'Comece onde os motoristas ainda não veem o sinistro, nos dois sentidos se for preciso, e mantenha o trânsito andando.',
+        'Triângulo e o que houver por perto; à noite, luz; quem sinaliza fica na lateral, de frente, nunca logo depois de uma curva.',
+      ],
+    },
     sources: [...ps('p. 16', 'p. 17', 'p. 18', 'p. 19'), ...ctb('art. 46', 'art. 40, V, "a"')],
   },
   passos: {
@@ -180,6 +194,13 @@ export const CONCEPTS6: Record<string, ConceptCard> = {
     example:
       'Numa avenida de 60 km/h, à noite e com chuva, Davi conta 120 passos longos antes de colocar o triângulo.',
     remember: 'Velocidade da via = passos. Noite ou chuva: o dobro.',
+    video: {
+      id: 'passos',
+      resumo: [
+        'Um passo longo para cada km/h da via: 40, 60, 80 ou 100 passos.',
+        'À noite, com chuva, neblina ou fumaça, o dobro; numa curva ou lombada, recomece do zero depois dela.',
+      ],
+    },
     sources: ps('p. 20', 'p. 21'),
   },
 
@@ -205,6 +226,13 @@ export const CONCEPTS6: Record<string, ConceptCard> = {
       'Depois que a ambulância leva a vítima, Rui recolhe os galhos e o triângulo que usou para sinalizar. Na pista não ' +
       'fica nada.',
     remember: 'Primeiro a sua segurança, depois a dos outros.',
+    video: {
+      id: 'riscos',
+      resumo: [
+        'Antes de se aproximar, veja se você, sua família, as vítimas e os outros estão seguros; isole o local e tire os curiosos da pista.',
+        'Areia no óleo, pedaços fora da pista, luvas contra o sangue; no fim, recolha a sinalização (deixar objetos na via é infração média).',
+      ],
+    },
     sources: [...ps('p. 22', 'p. 23', 'p. 24', 'p. 26'), ...ctb('art. 226')],
   },
   fogoCabos: {
@@ -229,6 +257,13 @@ export const CONCEPTS6: Record<string, ConceptCard> = {
       'Um carro bateu num poste e o fio caiu no capô. Ana pede, de longe, que a família fique dentro do carro e afasta ' +
       'os curiosos do fio.',
     remember: 'Cabo caído: não toque e não deixe descer.',
+    video: {
+      id: 'fogo-cabos',
+      resumo: [
+        'Com vazamento, ninguém fuma, o motor é desligado se for seguro e o extintor fica pronto: em pé, na base das chamas, em leque.',
+        'Cabo caído: nunca toque e isole o local; quem está dentro do carro fica dentro, porque o choque vem ao tocar o chão.',
+      ],
+    },
     sources: ps('p. 24', 'p. 25', 'p. 26'),
   },
 
@@ -254,6 +289,13 @@ export const CONCEPTS6: Record<string, ConceptCard> = {
       'A motorista pergunta se vai perder o carro. Léo responde com calma: "A ambulância já está vindo. Eu vou ficar ' +
       'aqui com você."',
     remember: 'Informe, ouça, aceite e seja solidário.',
+    video: {
+      id: 'contato',
+      resumo: [
+        'Faça só o mínimo: fale pela janela, abra a porta com cuidado e fique onde a vítima possa ver você.',
+        'Informe, ouça, aceite e seja solidário; perguntas simples mostram se ela está consciente, e sem resposta ligue de novo.',
+      ],
+    },
     sources: ps('p. 27', 'p. 28', 'p. 29'),
   },
   cuidados: {
@@ -276,6 +318,13 @@ export const CONCEPTS6: Record<string, ConceptCard> = {
       'Uma vítima sangra no braço. Edu põe as luvas e aperta um pano limpo sobre o corte, sem mexer a pessoa, até o ' +
       'socorro chegar.',
     remember: 'Cuide sem mexer: cinto, cabeça, sangue e abrigo.',
+    video: {
+      id: 'cuidados',
+      resumo: [
+        'Sempre sem mexer o corpo: solte o cinto só se atrapalhar a respiração e segure a cabeça pelas orelhas.',
+        'Aperte o sangramento com pano limpo e luvas, junte quem saiu confuso num lugar seguro e proteja a vítima do tempo.',
+      ],
+    },
     sources: ps('p. 28', 'p. 29', 'p. 30', 'p. 32'),
   },
 
@@ -300,6 +349,13 @@ export const CONCEPTS6: Record<string, ConceptCard> = {
       'Um motociclista cai e pede para tirar o capacete. Gil explica com calma que é melhor esperar o socorro e fica ' +
       'ao lado dele.',
     remember: 'Não mexa, não tire o capacete, não amarre, não dê de beber.',
+    video: {
+      id: 'nao-fazer',
+      resumo: [
+        'Não mexa na vítima, salvo perigo imediato como fogo ou risco de o veículo cair, e não tire o capacete do motociclista.',
+        'Não faça torniquete e não dê de beber nem de comer; a exceção é o remédio do coração embaixo da língua.',
+      ],
+    },
     sources: ps('p. 31', 'p. 32', 'p. 33'),
   },
   lei: {
@@ -323,6 +379,13 @@ export const CONCEPTS6: Record<string, ConceptCard> = {
       'Dois carros se encostam sem ninguém ferido e travam o cruzamento. Os motoristas tiram os carros do meio da via ' +
       'para não parar o trânsito.',
     remember: 'Socorrer, sinalizar, preservar e se identificar.',
+    video: {
+      id: 'lei',
+      resumo: [
+        'Quem se envolve em sinistro com vítima deve socorrer, evitar perigo, preservar o local, remover o veículo se o agente mandar e se identificar.',
+        'Descumprir é gravíssima; sem vítima, tire o veículo do meio da via; não socorrer e mexer no local para enganar são crimes.',
+      ],
+    },
     sources: ctb('art. 176', 'art. 177', 'art. 178', 'art. 304, caput e parágrafo único', 'art. 312'),
   },
 };

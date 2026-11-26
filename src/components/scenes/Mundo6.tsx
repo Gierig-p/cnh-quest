@@ -62,7 +62,7 @@ export function mancha(x: number, y: number, rx: number, ry: number, seed = 5): 
 }
 
 /** poste de concreto com a cruzeta no alto; `tomba` inclina o poste (radianos) para a rua */
-function posteRede(x: number, y: number, tomba = 0): Obj {
+export function posteRede(x: number, y: number, tomba = 0): Obj {
   const c = '#b9bec5';
   const parts: Part[] = [
     box(-0.14, -0.14, 0, 0.14, 0.14, 7.4, (k) => (k === 'top' ? '#d3d7dc' : c)),
@@ -72,10 +72,10 @@ function posteRede(x: number, y: number, tomba = 0): Obj {
   return tfObj({ parts, shadow: true }, chain(T(x, y), Ry(-tomba)));
 }
 /** topo do poste (onde os cabos se prendem), já com a inclinação */
-const topoPoste = (x: number, y: number, tomba = 0, dx = 0): V3 => [x + dx * Math.cos(tomba) - 7.15 * Math.sin(tomba), y, 7.15 * Math.cos(tomba) + dx * Math.sin(tomba)];
+export const topoPoste = (x: number, y: number, tomba = 0, dx = 0): V3 => [x + dx * Math.cos(tomba) - 7.15 * Math.sin(tomba), y, 7.15 * Math.cos(tomba) + dx * Math.sin(tomba)];
 
 /** cabo pendurado entre dois pontos, com barriga */
-function cabo(a: V3, b: V3, barriga = 0.5, w = 1.2): Line {
+export function cabo(a: V3, b: V3, barriga = 0.5, w = 1.2): Line {
   const p: V3[] = Array.from({ length: 9 }, (_, i) => {
     const k = i / 8;
     return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k - Math.sin(k * Math.PI) * barriga];
@@ -84,7 +84,7 @@ function cabo(a: V3, b: V3, barriga = 0.5, w = 1.2): Line {
 }
 
 /** botijão de gás de cozinha, em pé ou deitado (`deitado` = ângulo no chão) */
-function botijao(x: number, y: number, deitado: number | null = null, cor = '#4f6f9a'): Obj {
+export function botijao(x: number, y: number, deitado: number | null = null, cor = '#4f6f9a'): Obj {
   const perfil: V2[] = [[0.001, 0], [0.17, 0.02], [0.18, 0.06], [0.18, 0.4], [0.16, 0.47], [0.08, 0.5], [0.06, 0.56], [0.001, 0.57]];
   const corpo = lathe(perfil, 10, (i) => (i === 3 ? '#9aa3ad' : cor));
   const alca = box(-0.1, -0.02, 0.52, 0.1, 0.02, 0.6, '#9aa3ad');
@@ -94,7 +94,7 @@ function botijao(x: number, y: number, deitado: number | null = null, cor = '#4f
 }
 
 /** caminhão de gás: cabine e carroceria aberta com grades e botijões em fileiras */
-function caminhaoGas(x: number, y: number, heading: number): Obj[] {
+export function caminhaoGas(x: number, y: number, heading: number): Obj[] {
   const cab = '#d9452f', W = 1.1;
   const parts: Part[] = [
     // chassi e para-choque
@@ -127,7 +127,7 @@ function caminhaoGas(x: number, y: number, heading: number): Obj[] {
 }
 
 /** nuvem de gás vazando (pixels): manchas brancas meio transparentes e riscos ondulados */
-function nuvemGas(x: number, y: number): ReactNode {
+export function nuvemGas(x: number, y: number): ReactNode {
   const b = [
     [0, 0, 9],
     [12, -6, 11],
@@ -151,15 +151,15 @@ function nuvemGas(x: number, y: number): ReactNode {
 }
 
 /** pista que faz uma curva para a direita; devolve o chão e o caminho do meio */
-const CURVA_C: V2 = [15, -6], CURVA_R = 15;
-function pontoCurva(t: number, d = 0): V3 {
+export const CURVA_C: V2 = [15, -6], CURVA_R = 15;
+export function pontoCurva(t: number, d = 0): V3 {
   // t < 0: reta (y = −6 − t... ao sul); 0..1: arco de 90° para a direita
   if (t <= 0) return [d, -6 - t * 46, 0];
   const a = t * (Math.PI / 2);
   const cx = CURVA_C[0] - Math.cos(a) * (CURVA_R - d), cy = CURVA_C[1] - Math.sin(a) * (CURVA_R - d);
   return [cx, cy, 0];
 }
-function curvaChao(): Part[] {
+export function curvaChao(): Part[] {
   const ts = [-1, -0.5, 0, ...Array.from({ length: 16 }, (_, i) => (i + 1) / 16), 1.3];
   const pt = (t: number, d: number): V2 => {
     if (t > 1) {
@@ -227,11 +227,9 @@ export function SinistroAvenida({ placa60 = false, ...p }: CenaProps & { placa60
   ), p);
 }
 
-/** rodovia: logo depois de uma curva, atrás do morro, há um carro batido; você vem chegando (dia ou noite) */
-export function SinistroCurva({ noite = false, ...p }: CenaProps & { noite?: boolean }) {
-  const [bx, by] = pontoCurva(0.5, 1.75);
-  const objs: Obj[] = [
-    // mata fechada por dentro da curva esconde o que vem depois
+/** a mata da curva: fechada por dentro dela, esconde o que vem depois */
+export function matoCurva(): Obj[] {
+  return [
     ...([[6.2, -2.5, 1.2], [6.0, -6.5, 1.3], [11.5, -15.4, 1.2], [9.4, -4.2, 1.3], [9.8, -8.8, 1.35], [12.6, -6.2, 1.2], [13, -11, 1.25], [15.6, -9, 1.2], [8.2, 0.8, 1.1], [11.6, -1.6, 1.15]] as const).map(([x, y, k], i) => tree(x, y, k, (i % 5) + 1)),
     bush(5.6, 1.5, 0.9, 1),
     bush(7.2, -15.6, 0.9, 2),
@@ -241,6 +239,14 @@ export function SinistroCurva({ noite = false, ...p }: CenaProps & { noite?: boo
     tree(4, -27, 1.2, 3),
     tree(14, -29, 1.1, 1),
     bush(-6.5, 2, 0.9, 2),
+  ];
+}
+
+/** rodovia: logo depois de uma curva, atrás do morro, há um carro batido; você vem chegando (dia ou noite) */
+export function SinistroCurva({ noite = false, ...p }: CenaProps & { noite?: boolean }) {
+  const [bx, by] = pontoCurva(0.5, 1.75);
+  const objs: Obj[] = [
+    ...matoCurva(),
     ...carroBatido(bx, by, 0.95, '#4f7fc4', 9),
     car({ x: 1.75, y: 1.2, color: VOCE }),
   ];

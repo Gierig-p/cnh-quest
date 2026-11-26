@@ -84,6 +84,15 @@ const carregar: Record<VideoId, () => Promise<VideoDef>> = {
   sequencia: () => import('./scenes/VideoSequencia').then(paraDef),
   calma: () => import('./scenes/VideoCalma').then(paraDef),
   telefones: () => import('./scenes/VideoTelefones').then(paraDef),
+  ligacao: () => import('./scenes/VideoLigacao').then(paraDef),
+  sinalizar: () => import('./scenes/VideoSinalizar').then(paraDef),
+  passos: () => import('./scenes/VideoPassos').then(paraDef),
+  riscos: () => import('./scenes/VideoRiscos').then(paraDef),
+  'fogo-cabos': () => import('./scenes/VideoFogoCabos').then(paraDef),
+  contato: () => import('./scenes/VideoContato').then(paraDef),
+  cuidados: () => import('./scenes/VideoCuidados').then(paraDef),
+  'nao-fazer': () => import('./scenes/VideoNaoFazer').then(paraDef),
+  lei: () => import('./scenes/VideoLei').then(paraDef),
 };
 
 const cache: Partial<Record<VideoId, VideoDef>> = {};
